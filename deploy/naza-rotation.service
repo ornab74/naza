@@ -1,0 +1,32 @@
+[Unit]
+Description=NAZA daily staged SSH identity rotation
+Wants=network-online.target
+After=network-online.target time-sync.target
+StartLimitIntervalSec=600
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+User=naza-rotation
+Group=naza-rotation
+WorkingDirectory=/opt/naza
+ExecStart=/usr/bin/python3 /opt/naza/naza_rotate.py run --config /etc/naza-rotation/config.json
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/var/lib/naza-rotation
+TimeoutStartSec=600
+Restart=on-failure
+RestartSec=60
+RestartPreventExitStatus=2 3
+
+# Install only after local/remote enrollment and a successful fresh-key test.
+# This sample assumes the configured state and trust paths shown above.

@@ -1,6 +1,20 @@
 
 # Naza — Quantum-Enhanced Road Scanner & Secure LLM CLI
 
+## Daily PQ SSH identity rotation
+
+The new [daily key rotation controller](docs/DAILY_KEY_ROTATION.md) turns one
+stable daily simulation signal into a staged SSH identity change. Operator
+risk reports and a maximum key age can also trigger rotation. The simulation
+does not predict theft; native OpenSSH generates the actual keys independently.
+
+```bash
+python naza_rotate.py demo
+```
+
+The guide covers PQ SSH requirements, enrollment, recovery, and scheduling.
+The demo uses disposable simulated state and does not configure a live node.
+
 ![Naza SecureLLM TUI – Quantum-Entropic Road Scanner in Action](https://raw.githubusercontent.com/ornab74/naza/refs/heads/main/demonaza.png)
 
 ## Android OS Installation and Usage

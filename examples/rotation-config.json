@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "node_id": "droplet-primary",
+  "state_dir": "/var/lib/naza-rotation",
+  "timezone": "America/New_York",
+  "high_threshold_ppm": 900000,
+  "max_key_age_days": 30,
+  "ssh": {
+    "host": "droplet.example.invalid",
+    "user": "naza-node",
+    "port": 22,
+    "known_hosts": "/etc/naza-rotation/known_hosts",
+    "node_helper": "/opt/naza/naza_node.py",
+    "remote_state_dir": "/home/naza-node/.naza-node",
+    "ssh_binary": "/usr/bin/ssh",
+    "keygen_binary": "/usr/bin/ssh-keygen",
+    "key_type": "mldsa44-ed25519"
+  }
+}

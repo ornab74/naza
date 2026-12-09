@@ -1,0 +1,11 @@
+[Unit]
+Description=Evaluate NAZA rotation once per local calendar day
+
+[Timer]
+OnCalendar=*-*-* 03:15:00 America/New_York
+Persistent=true
+AccuracySec=1min
+Unit=naza-rotation.service
+
+[Install]
+WantedBy=timers.target
