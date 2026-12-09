@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y build-essential libssl-dev zlib1g-dev
+          sudo apt-get install --no-install-recommends -y autoconf build-essential libssl-dev zlib1g-dev
       - name: Retrieve and verify the pinned OpenSSH source
         run: |
           set -euo pipefail
@@ -66,6 +66,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/naza-openssh-empty"
+          autoreconf -fi
           ./configure \
             --prefix="$RUNNER_TEMP/naza-openssh-install" \
             --sysconfdir="$RUNNER_TEMP/naza-openssh-config" \
